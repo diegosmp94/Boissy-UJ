@@ -54,7 +54,7 @@ test('P1 privacy audit inventories storage and origin usage without inspecting u
 test('P1 browser audit is mandatory in PR tests and reports are retained without user data',()=>{
  assert.match(tests,/npm run smoke:browser/);
  assert.match(tests,/npm run audit:privacy/);
- assert.match(tests,/actions\/upload-artifact@v4/);
+ assert.match(tests,/actions\/upload-artifact@[a-f0-9]{40}(?=\s|$)/);
  assert.match(quality,/npm run audit:privacy/);
  const scripts=JSON.parse(read('package.json')).scripts;
  assert.equal(scripts['smoke:browser'],'node scripts/browser-smoke.mjs');
