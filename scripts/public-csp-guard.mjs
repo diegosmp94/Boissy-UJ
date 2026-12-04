@@ -32,7 +32,7 @@ export function validateEntrypointCsp(html){
   const sources=directives.get(name);
   if(name==='script-src'&&!sources)throw Error('Entrypoint CSP script-src missing');
   if(!sources)continue;
-  if(!sources.includes("'self'")||sources.some(x=>["'unsafe-inline'","'unsafe-eval'","*"].includes(x)||/^http:/i.test(x)))
+  if(!sources.includes("'self'")||sources.some(x=>!["'self'","https://cdn.jsdelivr.net"].includes(x)))
    throw Error('Entrypoint CSP script policy requires review: '+name);
  }
  return Object.freeze({checked:true,scope:'HTML meta CSP guard only; HTTP headers and frame-ancestors not certified'});

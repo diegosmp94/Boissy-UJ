@@ -37,3 +37,11 @@ test('public smoke validator enforces CSP semantics, not just meta marker',()=>{
  assert.match(source,/validateEntrypointCsp\(body\)/);
  assert.match(source,/from '\.\/public-csp-guard\.mjs'/);
 });
+
+test('CSP guard rejects unapproved script sources and element overrides',()=>{
+ for(const bad of ['https:', 'data:', 'blob:', 'https://example.test', 'https://*.example.test', "'strict-dynamic'", "'unsafe-hashes'"]){
+  assert.throws(()=>validateEntrypointCsp(html(validCsp.replace("script-src 'self'","script-src 'self' "+bad))),/script policy/);
+  assert.throws(()=>validateEntrypointCsp(html(validCsp+"; script-src-elem 'self' "+bad)),/script policy/);
+ }
+ assert.equal(validateEntrypointCsp(html(validCsp+"; script-src-elem 'self' https://cdn.jsdelivr.net")).checked,true);
+});
