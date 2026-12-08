@@ -45,3 +45,11 @@ test('CSP guard rejects unapproved script sources and element overrides',()=>{
  }
  assert.equal(validateEntrypointCsp(html(validCsp+"; script-src-elem 'self' https://cdn.jsdelivr.net")).checked,true);
 });
+
+test('CSP guard restricts script attribute overrides',()=>{
+ assert.equal(validateEntrypointCsp(html(validCsp)).checked,true);
+ assert.equal(validateEntrypointCsp(html(validCsp+"; script-src-attr 'none'")).checked,true);
+ for(const bad of ["'unsafe-inline'","'unsafe-hashes'","*",""]){
+  assert.throws(()=>validateEntrypointCsp(html(validCsp+"; script-src-attr "+bad)),/directive requires review: script-src-attr/);
+ }
+});

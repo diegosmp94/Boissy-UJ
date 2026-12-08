@@ -35,5 +35,6 @@ export function validateEntrypointCsp(html){
   if(!sources.includes("'self'")||sources.some(x=>!["'self'","https://cdn.jsdelivr.net"].includes(x)))
    throw Error('Entrypoint CSP script policy requires review: '+name);
  }
+ if(directives.has('script-src-attr'))requireExact('script-src-attr',["'none'"]);
  return Object.freeze({checked:true,scope:'HTML meta CSP guard only; HTTP headers and frame-ancestors not certified'});
 }
