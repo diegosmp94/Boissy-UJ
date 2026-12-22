@@ -4,7 +4,8 @@
  */
 export function validateEntrypointCsp(html){
  if(typeof html!=='string')throw Error('Invalid HTML for CSP inspection');
- const tag=html.match(/<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/i)?.[0];
+ const inspectedHtml=html.replace(/<!--[\s\S]*?(?:-->|$)/g,'');
+ const tag=inspectedHtml.match(/<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/i)?.[0];
  if(!tag)throw Error('Entrypoint CSP meta tag missing');
  const value=tag.match(/\bcontent\s*=\s*(["'])(.*?)\1/i)?.[2];
  if(!value)throw Error('Entrypoint CSP meta content missing');
