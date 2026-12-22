@@ -53,3 +53,8 @@ test('CSP guard restricts script attribute overrides',()=>{
   assert.throws(()=>validateEntrypointCsp(html(validCsp+"; script-src-attr "+bad)),/directive requires review: script-src-attr/);
  }
 });
+
+test('CSP guard rejects commented-out policies',()=>{
+ assert.throws(()=>validateEntrypointCsp('<!--'+html(validCsp)+'-->'),/CSP meta tag missing/);
+ assert.equal(validateEntrypointCsp('<!-- harmless comment -->'+html(validCsp)).checked,true);
+});
